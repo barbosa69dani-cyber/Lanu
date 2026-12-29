@@ -9,6 +9,12 @@ jobs:
         with: {distribution: temurin, java-version: '17'}
       - uses: gradle/actions/setup-gradle@v4
         with: {gradle-version: '8.9'}
-      - run: gradle assembleDebug
+      - name: Extrair e compilar
+        run: |
+          for z in Foco*app*.zip *.zip; do [ -f "$z" ] && break; done
+          if [ -f "$z" ]; then unzip -o "$z"; fi
+          ls -R
+          cd "$(dirname "$(find . -name settings.gradle | head -n 1)")"
+          gradle assembleDebug
       - uses: actions/upload-artifact@v4
-        with: {name: FocoLauncher-apk, path: build/outputs/apk/debug/*.apk}
+        with: {name: Foco-apk, path: '**/build/outputs/apk/debug/*.apk'}
